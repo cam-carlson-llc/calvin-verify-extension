@@ -1,0 +1,28 @@
+/** Wording that only the extension needs. Results use the website's copy. */
+export const copy = {
+    menuItem: "Check with CalvinVerify",
+    dropTitle: "Drop media here, or choose files",
+    dropHint: "You can also right-click media on a page.",
+    limits: "Files are checked on this device and are not uploaded. The result is about the file's signed record. It does not independently establish who created the content or whether its claims are accurate.",
+    downloading: "Getting the file…",
+    checking: "Checking…",
+    needsAccess: (host: string) => `This file is on ${host}, which needs your permission first. Chrome's prompt says "read and change your data", but CalvinVerify only gets files you choose to check.`,
+    picker: { prompt: "Click the image or video you want to check", exit: "Exit", exitHint: "Esc" },
+    pickOnPage: "Click the image or video on the page that you want to check. Press Esc to exit.",
+    offerDirectChecks: (host: string) => `Click the image or video you want on the page, or press Esc to exit. Chrome didn't say what you right-clicked. If you allow CalvinVerify on ${host}, it can tell by itself next time. Chrome's prompt says "read and change your data", but CalvinVerify only notes the media you right-click, on this device.`,
+    directFromNowOn: (host: string) => `From now on, right-clicking an image on ${host} checks it directly. For this check, click the image on the page.`,
+    pageBlocked: "CalvinVerify can't look for media here. Your browser protects this page, or the media is inside a frame from another site. Try saving the file and dropping it here.",
+    checkingLarger: "The copy shown on the page has no signed record. Checking the larger version that the page offers…",
+    largerNeedsAccess: (host: string) => `The copy shown on the page has no signed record. The page also offers a larger version on ${host}, which needs your permission first. Chrome's prompt says "read and change your data", but CalvinVerify only gets files you choose to check.`,
+    largerFailed: "This is the copy shown on the page. The page also offers a larger version, but it couldn't be downloaded.",
+    largerChecked: "The copy shown on the page has no signed record, so the larger version that the page offers was checked too. Its result is below.",
+    neitherHasRecord: "Both the copy shown on the page and the larger version it offers were checked. No signed record was found in either.",
+    shownCopy: (name: string) => `${name} (shown on the page)`,
+    largerCopy: (name: string) => `${name} (larger version)`,
+    allowSite: (host: string) => `Allow ${host}`,
+    pageOnly: "This media exists only inside the page, so CalvinVerify can't get the file. If the site lets you save it, drop the saved file here.",
+    notMedia: "The site sent a web page instead of the media file. Try saving the file and dropping it here.",
+    downloadFailed: "The file couldn't be downloaded. Try saving it and dropping it here.",
+    tooLarge: "Files over 500 MB can't be checked here. The calverify command-line tool has no size limit.",
+    nothingToCheck: "Nothing here can be checked. Drop an image, video, audio file or PDF."
+};

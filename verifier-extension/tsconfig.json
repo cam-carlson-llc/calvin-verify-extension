@@ -1,0 +1,17 @@
+{
+    "extends": "../verifier-ui/tsconfig.json",
+    "compilerOptions":
+    {
+        "types": ["vite/client", "node", "chrome"],
+        "baseUrl": ".",
+        "paths":
+        {
+            "app/*": ["../verifier-ui/src/app/*"],
+            "i18n/*": ["../verifier-ui/src/i18n/*"],
+            "copy/*": ["../verifier-core/copy/*"],
+            "verifier-core": ["../verifier-core/pkg"],
+            "verifier-core/*": ["../verifier-core/pkg/*"]
+        }
+    },
+    "include": ["src", "tests", "e2e", "*.config.ts"]
+}

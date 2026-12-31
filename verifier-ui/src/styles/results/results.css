@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Results Area
+   ========================================================================== */
+
+.results-area
+{
+    flex: 0 0 auto;
+    min-height: auto;
+    display: block;
+}
+
+#results-pane
+{
+    overflow: visible;
+    padding-right: 0;
+}

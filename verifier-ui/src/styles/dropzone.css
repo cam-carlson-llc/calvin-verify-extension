@@ -1,0 +1,511 @@
+:root
+{
+    --dropzone-shell-h: 11em;
+    --dropzone-collapsed-h: 3.25em;
+    --dropzone-pad: 1.125em;
+
+    --dropzone-collapsed-pad-y: 0.5em;
+    --dropzone-collapsed-pad-x: 0.75em;
+
+    --dropzone-bar-pad-y: 0.625em;
+    --dropzone-bar-pad-x: 0.75em;
+
+    --dropzone-expand-max: 18em;
+    --dropzone-expand-pad-y: 0.75em;
+    --dropzone-expand-pad-x: 0.75em;
+}
+/* ==========================================================================
+   Window Drop Affordance + Overlay
+   ========================================================================== */
+
+.dropzone
+{
+    border: 0.0625em solid rgba(0, 0, 0, 0.12);
+    border-radius: 1em;
+    background: var(--panel);
+
+    position: relative;
+    padding: var(--dropzone-pad);
+
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+
+    cursor: pointer;
+    user-select: none;
+
+    height: var(--dropzone-shell-h);
+    overflow: hidden;
+    box-shadow: none;
+    transform: none;
+
+    transition: none;
+}
+
+.dropzone[data-phase="STAGED"][data-open="false"],
+.dropzone[data-phase="RESULTS"][data-open="false"]
+{
+    height: var(--dropzone-collapsed-h);
+    min-height: 0;
+    padding: var(--dropzone-collapsed-pad-y) var(--dropzone-collapsed-pad-x);
+
+    border: 0.0625em solid rgba(0, 0, 0, 0.12);
+    background: var(--panel);
+    cursor: pointer;
+}
+
+.dropzone[data-phase="STAGED"][data-open="false"] #dropzone-staged,
+.dropzone[data-phase="RESULTS"][data-open="false"] #dropzone-empty,
+.dropzone[data-phase="RESULTS"][data-open="false"] #dropzone-results-empty,
+.dropzone[data-phase="RESULTS"][data-open="false"] #dropzone-staged
+{
+    display: none;
+}
+
+.dropzone[data-phase="STAGED"][data-open="false"] #dropzone-bar,
+.dropzone[data-phase="RESULTS"][data-open="false"] #dropzone-bar
+{
+    display: flex;
+}
+
+.dropzone[data-phase="STAGED"][data-open="true"] #dropzone-bar
+{
+    display: none;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="false"]
+{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    height: var(--dropzone-shell-h);
+    border: 0.0625em solid rgba(0, 0, 0, 0.12);
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="false"] #dropzone-bar
+{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-bottom: 0.5em;
+    padding-bottom: 0;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="false"] #dropzone-results-empty
+{
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="false"] .dropzone-bar-copy
+{
+    max-width: 20rem;
+}
+
+/* ==========================================================================
+   Results: expanded staged state
+   ========================================================================== */
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="true"]
+{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    height: var(--dropzone-shell-h);
+    border: 0.0625em solid rgba(0, 0, 0, 0.12);
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="true"] #dropzone-bar
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5em;
+    padding: var(--dropzone-bar-pad-y) var(--dropzone-bar-pad-x) 0 var(--dropzone-bar-pad-x);
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="true"] .dropzone-bar-copy
+{
+    max-width: 20rem;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="true"] #dropzone-staged
+{
+    display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    opacity: 1;
+    margin-top: 0;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="true"] .dropzone-staged-head,
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="false"] #dropzone-bar-add-more
+{
+    display: none;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="true"] #dropzone-bar-add-more
+{
+    margin-right:1em;
+}
+
+.dropzone[data-phase="RESULTS"][data-open="true"][data-has-staged="true"] #dropzone-staged
+{
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    opacity: 1;
+    margin-top: 0;
+}
+
+.dropzone-card
+{
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+
+    padding: 0;
+    border-radius: 1em;
+
+    background: transparent;
+    color: #111;
+}
+
+.dropzone-icon
+{
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    opacity: 0.9;
+}
+
+.dropzone-title
+{
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.1;
+}
+
+.dropzone-sub
+{
+    margin-top: 2px;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.dropzone:focus-visible
+{
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.dropzone.is-dragover
+{
+    border: 0.125em dashed rgba(0, 0, 0, 0.40);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.dropzone.is-dragover #dropzone-bar,
+.dropzone.is-dragover #dropzone-empty,
+.dropzone.is-dragover #dropzone-results-empty,
+.dropzone.is-dragover #dropzone-staged
+{
+    visibility: hidden;
+}
+
+.dropzone.is-dragover .dropzone-drag-icon img
+{
+    content: url("/icons/hand-drop.svg");
+    transform: rotate(180deg);
+    transform-origin: center;
+}
+
+.dropzone.is-dragover .dropzone-drag-overlay
+{
+    display: flex;
+}
+
+/* ==========================================================================
+   RESULTS Dropzone Bar
+   ========================================================================== */
+
+.dropzone-bar
+{
+    gap: 0.5em;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+
+    padding: var(--dropzone-bar-pad-y) var(--dropzone-bar-pad-x);
+}
+
+.dropzone-bar-toggle
+{
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropzone-bar-copy
+{
+    display: grid;
+    gap: 0.125em;
+    min-width: 0;
+}
+
+.dropzone-bar-title
+{
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.1;
+}
+
+.dropzone-bar-sub
+{
+    font-weight: 600;
+    font-size: 0.82rem;
+    opacity: 0.70;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Staged List (Phase 1 shell + Results expandable body)
+   ========================================================================== */
+
+.dropzone-staged
+{
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.75em;
+
+    padding: 0; /* IMPORTANT: no extra vertical padding or you’ll change height */
+}
+
+.dropzone-staged-head
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.dropzone-staged-title
+{
+    font-weight: 800;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+#staged-count
+{
+    display: inline-block;
+    min-width: 3.5ch;
+    text-align: right;
+}
+
+.dropzone-staged-scroller
+{
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 0.5em 0.25em 0.75em 0.25em;
+}
+
+.dropzone-staged-foot
+{
+    font-size: 0.75rem;
+    opacity: 0.65;
+
+    line-height: 1.2;
+    min-height: 1.2em;
+}
+
+/* Files wrap within the tray; overflow scrolls vertically. */
+.staged-grid
+{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 6px 12px;
+
+    width: 100%;
+}
+
+/* Each staged item card */
+.staged-item
+{
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    column-gap: 10px;
+
+    padding: 6px 8px;
+    border-radius: 10px;
+}
+
+.staged-item:hover
+{
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.staged-type-icon
+{
+    width: 18px;
+    height: 18px;
+    display: block; /* prevents baseline drop */
+    opacity: 0.85;
+}
+
+.staged-item-name
+{
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Removal stays visible on touch devices as well as with mouse and keyboard. */
+.staged-remove
+{
+    width: 30px;
+    height: 30px;
+
+    border: 0;
+    background: transparent;
+    border-radius: 10px;
+
+    display: grid;
+    place-items: center;
+
+    opacity: 1;
+    cursor: pointer;
+
+    transition: opacity 140ms ease, background 140ms ease;
+}
+
+.staged-item:hover .staged-remove,
+.staged-remove:focus-visible
+{
+    opacity: 1;
+}
+
+.staged-remove:hover
+{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.staged-remove-icon
+{
+    width: 14px;
+    height: 14px;
+    display: block; /* fixes “sits low” */
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   Drag Overlay
+   ========================================================================== */
+
+.dropzone-drag-overlay
+{
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+
+    display: none;
+    pointer-events: none;
+
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+}
+
+.dropzone-drag-card
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    width: auto;
+    max-width: calc(100% - 2rem);
+    margin: 0 auto;
+}
+
+.dropzone-drag-icon
+{
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    opacity: 0.95;
+    flex: 0 0 auto;
+}
+
+.dropzone-drag-title
+{
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    color: #111;
+}
+
+.dropzone-drag-sub
+{
+    margin-top: 0.2rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    opacity: 0.75;
+    color: #111;
+}
+
+.staged-preview { width: 40px; height: 40px; object-fit: cover; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.input-area[data-verifying] .run-status::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 2px solid var(--border-strong); border-top-color: var(--text); border-radius: 50%; animation: verifier-loading-spin 900ms linear infinite; }
+@media (prefers-reduced-motion: reduce) { .input-area[data-verifying] .run-status::before { animation: none; } }
+
+.dropzone[data-phase="STAGED"][data-open="true"] { height: 18em; }

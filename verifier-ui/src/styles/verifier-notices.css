@@ -1,0 +1,70 @@
+/* Files the tray did not stage (unsupported type, duplicate, size limit). */
+.intake-notice
+{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 10px 0; /* Same inset as .controls and the tray. */
+    padding: 10px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.intake-notice[hidden]
+{
+    display: none;
+}
+
+.intake-notice-text
+{
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.intake-notice .link-btn
+{
+    flex: none;
+}
+
+/* Required scope disclaimer. Box styling comes from #disclaimer in theme/page.css. */
+.verifier-intro p
+{
+    margin: 0;
+}
+
+/* "Try sample images" sits under the tray, outside it, so it never opens the file picker. */
+.samples
+{
+    margin: 10px 10px 0;
+    font-size: 0.875rem;
+}
+
+.samples[hidden],
+.sample-note[hidden]
+{
+    display: none;
+}
+
+.sample-note
+{
+    margin: 12px 10px 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.sample-note p
+{
+    margin: 0;
+}
+
+.verifier-intro p + p { margin-top: 6px; font-size: .83rem; max-width: 76ch; }

@@ -1,0 +1,5 @@
+/target/
+/verifier-core/pkg/
+node_modules/
+dist/
+.DS_Store

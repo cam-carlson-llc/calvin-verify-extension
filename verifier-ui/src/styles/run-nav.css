@@ -1,0 +1,216 @@
+
+.run-header
+{
+    margin: 12px 0 10px 0;
+}
+
+.run-header-top
+{
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.run-scroll-btn
+{
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    padding: 0;
+}
+
+.run-tabs-wrap
+{
+    flex: 1 1 auto;
+    min-width: 0;
+
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 12px 12px 0 0;
+    background: rgba(0, 0, 0, 0.02);
+
+    padding: 6px 6px 0 6px; /* bottom 0 so tabs sit on edge */
+    overflow: hidden;
+}
+
+.run-tabs
+{
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+
+    padding: 0 2px;
+}
+
+/* Browser-like tab */
+.run-tab
+{
+    flex: 0 0 auto;
+    min-width: 140px;
+
+    background: rgba(255,255,255,0.55);
+    opacity: 0.88;
+
+    position: relative;
+
+    padding: 10px 12px 9px 12px;
+    border: 1px solid rgba(0,0,0,0.18);
+    border-bottom: 0;
+
+    border-radius: 12px 12px 0 0;
+    background: rgba(235, 235, 235, 0.65);
+
+    transform: translateY(2px);
+    transition:
+        transform 140ms ease,
+        opacity 140ms ease,
+        background 140ms ease,
+        border-color 140ms ease,
+        box-shadow 140ms ease;
+
+    font-weight: 800;
+    font-size: 0.95rem;
+
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    text-align: left;
+}
+
+/* Subline inside the tab */
+.run-tab small
+{
+    display: block;
+    font-weight: 700;
+    opacity: 0.70;
+    font-size: 0.82rem;
+    margin-top: 2px;
+}
+
+.run-tab:hover
+{
+    opacity: 0.98;
+    transform: translateY(1px);
+}
+
+.run-tab[aria-selected="true"]
+{
+    opacity: 1;
+    transform: translateY(0);
+
+    background: var(--panel);
+    border-color: rgba(0,0,0,0.26);
+
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    z-index: 2;
+}
+
+.run-tab[aria-selected="true"] .run-tab-title
+{
+    letter-spacing: 0.2px;
+}
+
+.run-tab .run-tab-sub
+{
+    opacity: 0.65;
+}
+
+.run-tab[aria-selected="true"] .run-tab-sub
+{
+    opacity: 0.78;
+}
+
+.run-meta
+{
+    font-weight: 800;
+    opacity: 0.85;
+    padding: 2px 0;
+}
+
+/* This creates the “connected” look: hides the surface border under active tab */
+.run-tab[aria-selected="true"]::after
+{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--panel);
+}
+
+.run-chip
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 10px;
+    border: 1px solid rgba(0,0,0,0.14);
+    border-radius: 999px;
+
+    background: rgba(0,0,0,0.02);
+
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.run-chip .k
+{
+    opacity: 0.70;
+    font-weight: 800;
+}
+
+.run-chip .v
+{
+    font-weight: 900;
+}
+
+/* Status chips can be same style; optional subtle emphasis via data-status */
+.run-chip[data-status]
+{
+    background: rgba(0,0,0,0.01);
+}
+
+.run-jump
+{
+    flex: 0 0 auto;
+}
+
+/* Make jump look like an overflow utility, not a competing primary element */
+.run-select
+{
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.70);
+
+    font: inherit;
+    padding: 8px 10px;
+    max-width: 340px;
+}
+
+.run-summary
+{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+
+    background: var(--panel);
+    padding: 10px 12px;
+}
+
+.run-summary-left,
+.run-summary-right
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}

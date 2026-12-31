@@ -1,0 +1,166 @@
+/* Run selection and its summary share one surface. */
+.run-header
+{
+    --run-line: rgba(43, 77, 58, 0.16);
+    --run-muted: #52665a;
+    --run-active: #245c42;
+    --run-selected: #ffffff;
+    margin: 14px 0;
+    border: 1px solid var(--run-line);
+    border-radius: 16px;
+    background: rgba(246, 250, 246, 0.86);
+    box-shadow: 0 4px 16px rgba(35, 67, 49, 0.04);
+}
+
+.run-header-top
+{
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+}
+
+.run-tabs-wrap,
+html[data-theme="dark"] .run-tabs-wrap
+{
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.run-tabs
+{
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    scroll-padding-inline: 3px;
+    scrollbar-width: thin;
+}
+
+.run-header .run-tab,
+html[data-theme="dark"] .run-header .run-tab
+{
+    min-width: 88px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--run-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 1;
+    box-shadow: none;
+    transform: none;
+    backdrop-filter: none;
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.run-header .run-tab:not(:disabled):hover,
+html[data-theme="dark"] .run-header .run-tab:not(:disabled):hover
+{
+    background: rgba(110, 150, 120, 0.12);
+    transform: none;
+    box-shadow: none;
+}
+
+.run-header .run-tab[aria-selected="true"],
+html[data-theme="dark"] .run-header .run-tab[aria-selected="true"]
+{
+    background: var(--run-selected);
+    border-color: var(--run-line);
+    color: var(--run-active);
+    box-shadow: 0 2px 5px rgba(20, 45, 30, 0.07);
+}
+
+.run-header .run-tab[aria-selected="true"]::after
+{
+    left: 16px;
+    right: 16px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--run-active);
+}
+
+.run-header .run-scroll-btn
+{
+    flex: 0 0 32px;
+    width: 32px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--run-muted);
+    box-shadow: none;
+    font-size: 1.5rem;
+}
+
+.run-header .run-scroll-btn:disabled { opacity: 0.25; }
+.run-header .run-scroll-btn[hidden] { display: none; }
+.run-header #run-clear { flex: 0 0 auto; font-size: 0.8rem; }
+.run-header .run-history-dd { flex: 0 0 auto; }
+
+.run-header .run-summary
+{
+    border: 0;
+    border-top: 1px solid var(--run-line);
+    border-radius: 0 0 16px 16px;
+    background: transparent;
+    padding: 12px 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    backdrop-filter: none;
+}
+
+.run-meta
+{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    opacity: 1;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.run-meta-detail { color: var(--run-muted); font-size: 0.78rem; }
+.run-header .run-summary-right { gap: 6px; }
+.run-header .run-chip
+{
+    padding: 5px 8px;
+    border: 1px solid var(--run-line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--run-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    gap: 6px;
+}
+.run-header .run-chip .k { opacity: 1; font-weight: 500; }
+.run-header .run-chip .v { font-variant-numeric: tabular-nums; font-weight: 700; }
+.run-header button:focus-visible { outline: 2px solid var(--run-active); outline-offset: 1px; }
+
+html[data-theme="dark"] .run-header
+{
+    --run-line: rgba(204, 224, 210, 0.2);
+    --run-muted: #bdcfc2;
+    --run-active: #f0d58f;
+    --run-selected: #354b3e;
+    background: #232f28;
+}
+
+@media (max-width: 600px)
+{
+    .run-header-top { flex-wrap: wrap; }
+    .run-tabs-wrap { flex-basis: calc(100% - 76px); }
+    .run-header .run-history-dd { margin-left: auto; }
+    .run-header .run-summary { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .run-header .run-tab { transition: none; }
+}
