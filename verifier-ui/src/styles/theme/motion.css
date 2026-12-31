@@ -1,0 +1,36 @@
+/* A shared motion language: responsive controls, quiet reading surfaces. */
+:root { --motion-ease: cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: no-preference) {
+    html[data-theme] :is(.file-choice, .status-strip-item, .history-chip, .staged-remove, .results-view-btn, .display-tab) {
+        transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 240ms var(--motion-ease);
+    }
+    html[data-theme] :is(.file-choice, .status-strip-item, .history-chip, .staged-remove):active { transform: scale(.97); }
+    .file-choice-thumb, .file-choice-arrow, .dropzone-icon, #display-settings-open svg {
+        transition: transform 320ms var(--motion-ease);
+    }
+    .file-choice:hover .file-choice-thumb { transform: rotate(-4deg) scale(1.06); }
+    #display-settings-open[aria-expanded="true"] svg { transform: rotate(60deg); }
+    .display-popover:not([hidden]), .dd-panel:not([hidden]) { animation: surface-arrive 220ms var(--motion-ease) both; transform-origin: top right; }
+    .inspection-sheet { animation: evidence-arrive 280ms var(--motion-ease) both; }
+    .history-detail:not([hidden]), .display-panel:not([hidden]), .staged-item { animation: evidence-arrive 240ms var(--motion-ease) both; }
+    details[open] > :not(summary) { animation: evidence-arrive 220ms var(--motion-ease) both; }
+    .dropzone-drag-card { animation: surface-arrive 240ms var(--motion-ease) both; }
+    html[data-theme] .dropzone { transition: border-color 180ms ease, background-color 180ms ease; }
+    @media (hover: hover) {
+        html[data-theme] .status-strip-item:hover { transform: translateY(-2px); }
+        html[data-theme] .status-strip-item:active { transform: translateY(0) scale(.97); }
+    }
+}
+@keyframes surface-arrive { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes evidence-arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+/* Freeze individual color transitions while the browser captures both themes. */
+html.theme-changing *, html.theme-changing *::before, html.theme-changing *::after { transition: none !important; }
+html.theme-changing::view-transition-group(root) { animation-duration: 520ms; }
+html.theme-changing::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html.theme-changing::view-transition-new(root) { animation: theme-reveal 520ms cubic-bezier(.4, 0, .2, 1) both; mix-blend-mode: normal; }
+html::view-transition { pointer-events: none; }
+@keyframes theme-reveal { from { clip-path: circle(0 at var(--theme-origin)); } to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); } }
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme] *, html[data-theme] *::before, html[data-theme] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    html::view-transition-group(root), html::view-transition-old(root), html::view-transition-new(root) { animation: none !important; }
+}

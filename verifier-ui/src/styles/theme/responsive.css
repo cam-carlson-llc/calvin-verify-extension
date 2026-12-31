@@ -1,0 +1,191 @@
+@media (max-width: 720px)
+{
+    .site-header-inner
+    {
+        min-height: 62px;
+        gap: 14px;
+        padding: 0 16px;
+    }
+
+    body
+    {
+        padding-top: 62px;
+    }
+
+    .brand
+    {
+        gap: 7px;
+    }
+
+    .brand-mark
+    {
+        width: 29px;
+        height: 29px;
+        border-radius: 9px;
+        font-size: 18px;
+    }
+
+    .brand-name
+    {
+        font-size: 0.98rem;
+    }
+
+    .primary-nav
+    {
+        gap: 1px;
+        margin-left: auto;
+    }
+
+    .primary-nav a
+    {
+        min-height: 36px;
+        padding: 0 8px;
+        font-size: 0.82rem;
+    }
+
+    .app
+    {
+        padding: 28px 16px 44px;
+        gap: 15px;
+    }
+
+    #app-title
+    {
+        font-size: 2.1rem;
+    }
+
+    .input-area
+    {
+        padding: 10px;
+        border-radius: 16px;
+    }
+
+    .dropzone
+    {
+        --dropzone-shell-h: 10em;
+    }
+
+    .results-toolbar
+    {
+        align-items: stretch;
+    }
+
+    .result-layout
+    {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        row-gap: 12px;
+    }
+
+    .result-row
+    {
+        grid-column: 1;
+        grid-row: 1;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .result-rail
+    {
+        grid-column: 1;
+        grid-row: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .rail-top
+    {
+        align-items: flex-start;
+    }
+
+    .rail-bottom
+    {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        width: auto;
+        margin: 0;
+    }
+
+    .raw-toggle
+    {
+        grid-column: 1;
+        grid-row: 3;
+        margin: 0;
+    }
+
+}
+
+@media (max-width: 400px)
+{
+    .site-header-inner
+    {
+        gap: 6px;
+        padding: 0 8px;
+    }
+
+    .brand
+    {
+        gap: 5px;
+    }
+
+    .brand-name
+    {
+        font-size: 0.82rem;
+    }
+
+    .primary-nav a
+    {
+        padding: 0 4px;
+        font-size: 0.7rem;
+    }
+
+    .display-settings-trigger
+    {
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+        min-height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    *,
+    *::before,
+    *::after
+    {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    body,
+    .site-header
+    {
+        transition: none !important;
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))
+{
+    .input-area,
+    button,
+    .btn,
+    .toolbar-btn,
+    .export-btn,
+    .dd-panel,
+    .display-popover,
+    .run-summary,
+    .result-card
+    {
+        background-color: rgba(255, 255, 255, 0.96);
+    }
+}

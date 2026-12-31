@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Base / Tokens / Global Defaults
+   ========================================================================== */
+
+:root
+{
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --text: #111111;
+
+    --border: #dddddd;
+    --border-strong: #cfcfcf;
+
+    --radius: 10px;
+    --radius-lg: 12px;
+
+    --pad: 1.5rem;     /* was 24px */
+    --gap: 1rem;
+
+    --focus: rgba(0, 0, 0, 0.75);
+
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+
+    color: var(--text);
+    background: var(--bg);
+}
+
+[hidden]
+{
+    display: none !important;
+}
+
+/* Screen-reader only utility */
+.sr-only
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   A11y (Focus / Skip Link)
+   ========================================================================== */
+
+:focus
+{
+    outline: none;
+}
+
+:focus-visible
+{
+    outline: 0.1875rem solid var(--focus); /* 3px -> rem */
+    outline-offset: 0.125rem;              /* 2px -> rem */
+}
+
+.skip-link
+{
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    background: var(--panel);
+    border: 0.0625rem solid #000000;
+    border-radius: 0.5rem;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible
+{
+    transform: translateY(0);
+}

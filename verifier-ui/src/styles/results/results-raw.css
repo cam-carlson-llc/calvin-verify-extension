@@ -1,0 +1,75 @@
+
+
+/* ==========================================================================
+   Preview Modal Content
+   ========================================================================== */
+
+
+/* Raw JSON block layout */
+.raw-block
+{
+    margin-top: 0.35rem;
+    min-width: 0;
+}
+
+.result-inspection { font-size: 0.85rem; line-height: 1.5; }
+.result-inspection li { margin-bottom: 12px; }
+.result-inspection code { overflow-wrap: anywhere; }
+
+/* Header row above the scroller */
+.raw-head
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0.35rem 0 6px 0;
+}
+
+/* Scroll container */
+.raw-pre-wrap
+{
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow: auto;
+
+    /* Put scrollbar under the text (prevents overlay on last line) */
+    padding: 10px 10px 18px 10px;
+
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.raw-spacer
+{
+    flex: 1 1 auto;
+}
+
+/* The actual JSON */
+.raw-pre
+{
+    margin: 0;
+
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+
+    line-height: 1.45;
+}
+
+.raw-toggle .raw-block
+{
+    display: none;
+}
+
+.raw-toggle[open] .raw-block
+{
+    display: block;
+}
+
+.raw-toggle summary
+{
+    cursor: pointer;
+    font-weight: 600;
+}

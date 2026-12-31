@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn,
+button
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+
+    cursor: pointer;
+    user-select: none;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+button
+{
+    font-weight: 700;
+}
+
+.btn:hover,
+button:hover
+{
+    border-color: #999999;
+}
+
+.btn:active,
+button:active
+{
+    transform: translateY(1px);
+}
+
+button:disabled
+{
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary
+{
+    background: var(--panel);
+}
+
+.link-btn
+{
+    border: 0;
+    background: transparent;
+    padding: 6px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.link-btn:hover
+{
+    background: rgba(0, 0, 0, 0.04);
+    opacity: 1;
+}

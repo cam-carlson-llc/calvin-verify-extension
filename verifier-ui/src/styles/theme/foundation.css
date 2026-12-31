@@ -1,0 +1,75 @@
+:root
+{
+    --ambient-phase: 0deg;
+    --ambient-hue: calc(205deg + var(--ambient-phase));
+    --wash-saturation: 86%;
+    --wash-lift: 2%;
+}
+
+@property --ambient-phase
+{
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+}
+
+@property --ambient-hue
+{
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 205deg;
+}
+
+html[data-text-size="0"] { font-size: 16px; }
+html[data-text-size="1"] { font-size: 18px; }
+html[data-text-size="2"] { font-size: 20px; }
+html[data-text-size="3"] { font-size: 22px; }
+html[data-text-size="4"] { font-size: 24px; }
+
+:root
+{
+    --bg: #f2f5f3;
+    --panel: #ffffff;
+    --text: #1c2b24;
+    --muted: #46544c;
+    --border: rgba(35, 69, 54, 0.13);
+    --border-strong: rgba(35, 69, 54, 0.23);
+    --radius: 12px;
+    --radius-lg: 18px;
+    --focus: #c65f42;
+
+    font-family: "Aptos", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.45;
+}
+
+html,
+body
+{
+    min-height: 100%;
+    background: var(--bg);
+}
+
+body
+{
+    position: relative;
+    isolation: isolate;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 70px;
+    color: var(--text);
+    background: transparent;
+}
+
+.ambient-backdrop
+{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--bg);
+}
+
+.ambient-wash { display: none; }

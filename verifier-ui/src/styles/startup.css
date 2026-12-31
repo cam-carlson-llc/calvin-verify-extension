@@ -1,0 +1,40 @@
+/* The loading tray reserves its final footprint without advertising interactions. */
+#verify .input-area { position: relative; }
+#verify:not([data-app-state="ready"]) #dropzone
+{
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+    pointer-events: none;
+    cursor: default;
+}
+#verify:not([data-app-state="ready"]) #dropzone > * { visibility: hidden; }
+#verify:not([data-app-state="ready"]) .controls { display: none; }
+.verifier-loading
+{
+    position: absolute;
+    inset: 10px;
+    display: grid;
+    place-content: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+.verifier-loading-pending { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.verifier-loading-spinner
+{
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--muted);
+    border-radius: 50%;
+    animation: verifier-loading-spin 900ms linear infinite;
+}
+.verifier-loading-error p { margin: 0 0 12px; }
+.verifier-loading-error a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: 3px; }
+@keyframes verifier-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .verifier-loading-spinner { animation: none; } }

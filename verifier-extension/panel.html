@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>CalvinVerify</title>
+        <script src="/theme.js"></script>
+        <link rel="stylesheet" href="../verifier-ui/src/app.css" />
+        <link rel="stylesheet" href="/src/panel.css" />
+    </head>
+    <body>
+        <main class="panel">
+            <button id="picker" class="panel-drop" type="button">
+                <strong id="drop-title"></strong>
+                <span id="drop-hint"></span>
+            </button>
+            <input id="file-input" type="file" multiple hidden />
+
+            <div id="notice" class="panel-notice" role="status" hidden>
+                <p id="notice-text"></p>
+                <button id="notice-action" type="button" hidden></button>
+            </div>
+
+            <section class="results-area"><div id="results"></div></section>
+
+            <footer id="limits" class="panel-limits"></footer>
+        </main>
+        <script type="module" src="/src/panel.ts"></script>
+    </body>
+</html>

@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Inputs
+   ========================================================================== */
+
+#file-input
+{
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+#download-name
+{
+    width: 220px;
+    max-width: 35vw;
+
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+
+    font-size: 14px;
+}
+
+.filename
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.format
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: auto;
+}

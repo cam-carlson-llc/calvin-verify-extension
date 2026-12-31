@@ -1,0 +1,95 @@
+/* Categorical outcome colors, shared by cards, lists, and totals.
+   Text states the result; hue is a grouping aid, not a credibility scale. */
+:root
+{
+    --result-validated-bg: #e4efff;
+    --result-validated-text: #245ca3;
+    --result-validated-border: #a9c6ed;
+    --result-validated-accent: #4e87d4;
+    --result-failed-bg: #fbefd9;
+    --result-failed-text: #80501d;
+    --result-failed-border: #dec299;
+    --result-failed-accent: #bf8a41;
+    --result-absent-bg: #edf0f4;
+    --result-absent-text: #4e5c6d;
+    --result-absent-border: #c4ceda;
+    --result-absent-accent: #8193aa;
+    --result-unchecked-bg: #eeedf5;
+    --result-unchecked-text: #59576f;
+    --result-unchecked-border: #c7c4d6;
+    --result-unchecked-accent: #9791b0;
+    --result-unsupported-bg: #efefef;
+    --result-unsupported-text: #595959;
+    --result-unsupported-border: #cbcbcb;
+    --result-unsupported-accent: #969696;
+}
+html[data-theme="dark"]
+{
+    --result-validated-bg: #243b5d;
+    --result-validated-text: #c1dcff;
+    --result-validated-border: #537fae;
+    --result-validated-accent: #73aafa;
+    --result-failed-bg: #493a29;
+    --result-failed-text: #f1d6aa;
+    --result-failed-border: #9b784b;
+    --result-failed-accent: #d3a667;
+    --result-absent-bg: #323b46;
+    --result-absent-text: #d0dae7;
+    --result-absent-border: #68798f;
+    --result-absent-accent: #9badc4;
+    --result-unchecked-bg: #373645;
+    --result-unchecked-text: #dad9ed;
+    --result-unchecked-border: #78738e;
+    --result-unchecked-accent: #a5a3bd;
+    --result-unsupported-bg: #373a3c;
+    --result-unsupported-text: #d5d7d9;
+    --result-unsupported-border: #757b80;
+    --result-unsupported-accent: #a5aaaf;
+}
+.status.verified, .run-chip[data-status="VERIFIED_INTACT"], .result-card:has(.status.verified)
+{
+    --outcome-bg: var(--result-validated-bg);
+    --outcome-text: var(--result-validated-text);
+    --outcome-border: var(--result-validated-border);
+    --outcome-accent: var(--result-validated-accent);
+}
+.status.tampered, .run-chip[data-status="TAMPERED"], .result-card:has(.status.tampered)
+{
+    --outcome-bg: var(--result-failed-bg);
+    --outcome-text: var(--result-failed-text);
+    --outcome-border: var(--result-failed-border);
+    --outcome-accent: var(--result-failed-accent);
+}
+.status.unsigned, .run-chip[data-status="UNSIGNED"], .result-card:has(.status.unsigned)
+{
+    --outcome-bg: var(--result-absent-bg);
+    --outcome-text: var(--result-absent-text);
+    --outcome-border: var(--result-absent-border);
+    --outcome-accent: var(--result-absent-accent);
+}
+.status.unverifiable, .run-chip[data-status="UNVERIFIABLE"], .result-card:has(.status.unverifiable)
+{
+    --outcome-bg: var(--result-unchecked-bg);
+    --outcome-text: var(--result-unchecked-text);
+    --outcome-border: var(--result-unchecked-border);
+    --outcome-accent: var(--result-unchecked-accent);
+}
+.status.unsupported, .run-chip[data-status="UNSUPPORTED"], .result-card:has(.status.unsupported)
+{
+    --outcome-bg: var(--result-unsupported-bg);
+    --outcome-text: var(--result-unsupported-text);
+    --outcome-border: var(--result-unsupported-border);
+    --outcome-accent: var(--result-unsupported-accent);
+}
+html[data-theme] .status.verified,
+html[data-theme] .status.tampered,
+html[data-theme] .status.unsigned,
+html[data-theme] .status.unverifiable,
+html[data-theme] .status.unsupported,
+html[data-theme] .run-chip[data-status]
+{
+    background: var(--outcome-bg);
+    color: var(--outcome-text);
+    border-color: var(--outcome-border);
+}
+html[data-theme] .result-card:has(.status) { border-left-color: var(--outcome-accent); }
