@@ -1,0 +1,7 @@
+{
+    "minimum_chrome_version": "116",
+    "action": { "default_title": "Open CalvinVerify" },
+    "background": { "service_worker": "background.js", "type": "module" },
+    "side_panel": { "default_path": "panel.html" },
+    "permissions": ["sidePanel"]
+}

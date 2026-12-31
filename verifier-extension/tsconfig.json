@@ -6,6 +6,7 @@
         "baseUrl": ".",
         "paths":
         {
+            "this-browser": ["browsers/chrome/browser.ts"],
             "app/*": ["../verifier-ui/src/app/*"],
             "i18n/*": ["../verifier-ui/src/i18n/*"],
             "copy/*": ["../verifier-core/copy/*"],
@@ -13,5 +14,5 @@
             "verifier-core/*": ["../verifier-core/pkg/*"]
         }
     },
-    "include": ["src", "tests", "e2e", "*.config.ts"]
+    "include": ["src", "browsers", "tests", "e2e", "*.config.ts"]
 }

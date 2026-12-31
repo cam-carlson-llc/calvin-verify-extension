@@ -14,6 +14,10 @@
                 <strong id="drop-title"></strong>
                 <span id="drop-hint"></span>
             </button>
+            <div class="panel-page">
+                <button id="check-page" type="button"></button>
+                <p id="check-page-hint"></p>
+            </div>
             <input id="file-input" type="file" multiple hidden />
 
             <div id="notice" class="panel-notice" role="status" hidden>
@@ -21,7 +25,32 @@
                 <button id="notice-action" type="button" hidden></button>
             </div>
 
+            <div id="result-actions" class="panel-actions" hidden>
+                <button id="copy-summary" type="button"></button>
+                <button id="save-report" type="button"></button>
+            </div>
+
             <section class="results-area"><div id="results"></div></section>
+
+            <details id="no-record" class="panel-details" hidden>
+                <summary id="no-record-title"></summary>
+                <p id="no-record-intro"></p>
+                <ul id="no-record-reasons"></ul>
+                <p id="no-record-next"></p>
+            </details>
+
+            <details id="recent" class="panel-details" hidden>
+                <summary id="recent-title"></summary>
+                <p id="recent-note"></p>
+                <ol id="recent-list"></ol>
+                <button id="recent-clear" type="button"></button>
+            </details>
+
+            <details id="sites" class="panel-details" hidden>
+                <summary id="sites-title"></summary>
+                <p id="sites-note"></p>
+                <ul id="sites-list"></ul>
+            </details>
 
             <footer id="limits" class="panel-limits"></footer>
         </main>

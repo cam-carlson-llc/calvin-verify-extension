@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the extension into verifier-extension/dist.
+# Builds the extension into verifier-extension/dist/chrome.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 

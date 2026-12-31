@@ -27,6 +27,7 @@ export type PageTools = {
     locate: (click: MenuClick) => Located;
     pick: (text: PickerText) => Promise<PageMedia | null>;
     exitPicker: () => void;
+    listImages: () => PageMedia[];
 };
 
 declare global
@@ -39,6 +40,8 @@ type FoundMedia = { element: Element; address: string };
 
 const LAYER_ID = "calvinverify-picker";
 const MEDIA = "img, video, audio";
+/** Icons and buttons are smaller than this, in pixels of the image itself. */
+const MIN_LISTED_SIZE = 100;
 
 let rightClicked: { media: PageMedia | null } | null = null;
 
@@ -115,6 +118,23 @@ function locate({ srcUrl, linkUrl }: MenuClick): Located
     return result(linked && describe(linked));
 }
 
+function allImages(root: ParentNode = document): HTMLImageElement[]
+{
+    return [...root.querySelectorAll("*")].flatMap((element) =>
+    {
+        if (element instanceof HTMLImageElement) return [element];
+        return element.shadowRoot ? allImages(element.shadowRoot) : [];
+    });
+}
+
+/** The images the page has loaded so far, each address once. */
+function listImages(): PageMedia[]
+{
+    const loaded = allImages().filter(({ naturalWidth, naturalHeight }) => Math.min(naturalWidth, naturalHeight) >= MIN_LISTED_SIZE);
+    const byAddress = new Map(loaded.map((element) => [shownAddress(element), element]));
+    return [...byAddress].map(([address, element]) => describe({ element, address }));
+}
+
 function exitPicker(): void
 {
     document.getElementById(LAYER_ID)?.dispatchEvent(new Event("exit"));
@@ -181,6 +201,8 @@ function pick({ prompt, exit, exitHint }: PickerText): Promise<PageMedia | null>
         });
         layer.addEventListener("click", (event) =>
         {
+            // The page can reach the layer and send it clicks of its own.
+            if (!event.isTrusted) return;
             const found = mediaAt(event.clientX, event.clientY);
             if (found) finish(describe(found));
         });
@@ -190,8 +212,9 @@ function pick({ prompt, exit, exitHint }: PickerText): Promise<PageMedia | null>
 // Described right away, because opening the panel narrows the page and moves everything on it.
 window.addEventListener("contextmenu", (event) =>
 {
+    if (!event.isTrusted) return;
     const found = mediaAt(event.clientX, event.clientY);
     rightClicked = { media: found && describe(found) };
 }, true);
 
-globalThis.calvinVerify = { locate, pick, exitPicker };
+globalThis.calvinVerify = { locate, pick, exitPicker, listImages };

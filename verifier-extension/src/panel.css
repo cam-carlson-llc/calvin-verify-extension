@@ -31,4 +31,32 @@ html[data-theme] .is-dragging .panel-drop { border-color: var(--focus); border-s
 .panel-notice p { margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
 .panel-notice button { margin-top: 10px; }
 
+.panel-page { display: flex; align-items: center; gap: 12px; }
+.panel-page button { flex: none; }
+.panel-page p { margin: 0; color: var(--muted); font-size: .75rem; }
+
+.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.panel-actions[hidden] { display: none; }
+
+.panel-details { padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); font-size: .875rem; }
+.panel-details summary { cursor: pointer; font-weight: 600; }
+.panel-details p { margin: 8px 0; }
+.panel-details ul { margin: 8px 0; padding-left: 18px; }
+.panel-details li + li { margin-top: 6px; }
+
+#recent-list { display: grid; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
+#recent-list li { margin: 0; }
+html[data-theme] #recent-list button { display: grid; justify-content: start; gap: 2px; width: 100%; height: auto; padding: 8px 10px; text-align: left; white-space: normal; }
+#recent-list strong { overflow-wrap: anywhere; }
+#recent-list span { color: var(--muted); font-size: .75rem; font-weight: 400; }
+
+#sites-list { display: grid; gap: 6px; padding: 0; list-style: none; }
+#sites-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+#sites-list span { overflow-wrap: anywhere; }
+#sites-list button { flex: none; }
+
+/* The website swaps this list for a menu on narrow screens. Here the pictures show which image each result is about. */
+.panel .file-choices { display: grid; max-height: 260px; }
+.panel .file-jump { display: none; }
+
 .panel-limits { color: var(--muted); font-size: .75rem; }
