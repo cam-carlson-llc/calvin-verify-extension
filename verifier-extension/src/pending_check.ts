@@ -1,7 +1,7 @@
 import type { PageTarget } from "./page_access";
 import type { MenuClick } from "./page_script";
 
-/** `srcUrl` is missing when the click wasn't on media that Chrome recognizes. */
+/** `srcUrl` is missing when the click wasn't on media that the browser recognizes. */
 export type CheckRequest = MenuClick & PageTarget;
 
 /**

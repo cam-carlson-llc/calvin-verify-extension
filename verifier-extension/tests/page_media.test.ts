@@ -31,7 +31,7 @@ it.each([
 it("returns the downloaded file, without sending cookies", async () =>
 {
     stubBrowser(reply("image/jpeg"));
-    const result = await downloadMedia(ADDRESS);
+    const result = await downloadMedia(ADDRESS, new AbortController().signal);
     expect(result).toMatchObject({ kind: "file", file: { name: "cat.jpg", size: 5 } });
     expect(fetch).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ credentials: "omit" }));
 });
@@ -39,13 +39,13 @@ it("returns the downloaded file, without sending cookies", async () =>
 it("asks for access to only the site that holds the file", async () =>
 {
     stubBrowser(new TypeError("Failed to fetch"));
-    expect(await downloadMedia(ADDRESS)).toEqual({ kind: "needsAccess", origin: "https://cdn.example" });
+    expect(await downloadMedia(ADDRESS, new AbortController().signal)).toEqual({ kind: "needsAccess", origin: "https://cdn.example" });
 });
 
 it("doesn't ask again when access is already allowed", async () =>
 {
     stubBrowser(new TypeError("Failed to fetch"), true);
-    expect(await downloadMedia(ADDRESS)).toEqual({ kind: "problem", problem: "downloadFailed" });
+    expect(await downloadMedia(ADDRESS, new AbortController().signal)).toEqual({ kind: "problem", problem: "downloadFailed" });
 });
 
 it.each([
@@ -55,10 +55,24 @@ it.each([
 ])("explains %s", async (_case, response, expected) =>
 {
     stubBrowser(response);
-    expect(await downloadMedia(ADDRESS)).toEqual({ kind: "problem", problem: expected });
+    expect(await downloadMedia(ADDRESS, new AbortController().signal)).toEqual({ kind: "problem", problem: expected });
 });
 
 it("explains media that exists only inside the page", async () =>
 {
-    expect(await downloadMedia("blob:https://video.example/1234")).toEqual({ kind: "problem", problem: "pageOnly" });
+    expect(await downloadMedia("blob:https://video.example/1234", new AbortController().signal)).toEqual({ kind: "problem", problem: "pageOnly" });
+});
+
+it("stops at the size limit when the site declares no size", async () =>
+{
+    const endless = new ReadableStream({ pull: (controller) => controller.enqueue(new Uint8Array(1024)) });
+    stubBrowser(new Response(endless, { headers: { "Content-Type": "image/jpeg" } }));
+    expect(await downloadMedia(ADDRESS, new AbortController().signal, 10_000)).toEqual({ kind: "problem", problem: "tooLarge" });
+    expect(vi.mocked(fetch).mock.calls[0][1]?.signal?.aborted).toBe(true);
+});
+
+it("doesn't ask for access when the download was stopped", async () =>
+{
+    stubBrowser(new DOMException("Stopped", "AbortError"));
+    expect(await downloadMedia(ADDRESS, AbortSignal.abort())).toEqual({ kind: "problem", problem: "downloadFailed" });
 });
